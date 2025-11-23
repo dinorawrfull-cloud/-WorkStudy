@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - WorkStudy</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        .error-message {
+            background: #ffebee;
+            color: #c62828;
+            padding: 12px;
+            border-radius: 12px;
+            margin: 15px 0;
+            font-size: 14px;
+            display: none;
+        }
+        .success-message {
+            background: #e8f5e9;
+            color: #2e7d32;
+            padding: 12px;
+            border-radius: 12px;
+            margin: 15px 0;
+            font-size: 14px;
+            text-align: center;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Encabezado -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>WorkStudy</h1>
+            </div>
+            <nav>
+                <a href="index.html">Inicio</a>
+                <a href="task.html">Tareas</a>
+                <a href="tips.html">Tips</a>
+                <a href="profile.html">Perfil</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenido principal -->
+    <main>
+        <div class="container">
+            <section class="form-section">
+                <div class="form-container">
+                    <h2>Iniciar Sesión</h2>
+                    <p class="form-subtitle">¡Qué bueno verte de nuevo!</p>
+
+                    <!-- Mensaje de error o éxito -->
+                    <div id="message" class="error-message"></div>
+
+                    <form id="loginForm" class="auth-form">
+                        <div class="form-group">
+                            <label for="username">Usuario o Email</label>
+                            <input type="text" id="username" placeholder="Ingresa tu usuario o email" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Contraseña</label>
+                            <input type="password" id="password" placeholder="Ingresa tu contraseña" required>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" id="remember">
+                            <label for="remember">Recordar mi sesión</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-full">Iniciar Sesión</button>
+
+                        <p class="form-link">
+                            <a href="#">¿Olvidaste tu contraseña?</a>
+                        </p>
+                    </form>
+
+                    <div class="form-footer">
+                        <p>¿No tienes cuenta? <a href="register.html">Regístrate aquí</a></p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 WorkStudy - Organiza tu vida, alcanza tus sueños</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript separado -->
+    <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - WorkStudy</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Comic Neue', cursive; 
+            background: linear-gradient(135deg, #fdf2f8, #fbcfe8); 
+            color: #333; 
+            margin: 0;
+        }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+
+        /* Perfil Header */
+        .profile-header {
+            background: white;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(214,51,132,0.2);
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+        .avatar-circle {
+            width: 120px; height: 120px;
+            background: #ff69b4;
+            border-radius: 50%;
+            font-size: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(255,105,180,0.4);
+        }
+        .profile-info h3 { 
+            font-size: 28px; 
+            color: #d63384; 
+            margin: 0;
+        }
+        .profile-info p { margin: 6px 0; color: #777; }
+
+        /* Temporizador */
+        .timer-box {
+            background: white;
+            padding: 25px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(214,51,132,0.2);
+            margin: 30px 0;
+        }
+        #timerDisplay {
+            font-size: 70px;
+            font-weight: bold;
+            color: #ff1493;
+            margin: 10px 0;
+            text-shadow: 2px 2px 10px rgba(255,20,147,0.3);
+        }
+        .timer-buttons button {
+            background: #ff69b4;
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin: 8px;
+            box-shadow: 0 5px 15px rgba(255,105,180,0.4);
+        }
+        .timer-buttons button:hover { background: #ff1493; transform: translateY(-2px); }
+
+        /* Estadísticas */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(214,51,132,0.15);
+            transition: all 0.3s;
+        }
+        .stat-card:hover { transform: translateY(-8px); box-shadow: 0 15px 35px rgba(214,51,132,0.25); }
+        .stat-icon { font-size: 50px; margin-bottom: 10px; }
+        .stat-number { 
+            font-size: 36px; 
+            font-weight: bold; 
+            color: #d63384; 
+            margin: 10px 0;
+        }
+
+        /* Motivación */
+        .motivation-box {
+            background: linear-gradient(135deg, #ff9eea, #ff69b4);
+            color: white;
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            font-size: 20px;
+            box-shadow: 0 10px 30px rgba(255,105,180,0.3);
+        }
+        .motivation-box h3 { font-size: 32px; margin-bottom: 15px; }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .profile-header { flex-direction: column; text-align: center; }
+            #timerDisplay { font-size: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1> 🌸WorkStudy</h1>
+            </div>
+            <nav>
+                <a href="index.html">Inicio</a>
+                <a href="task.html">Tareas</a>
+                <a href="tips.html">Tips</a>
+                <a href="profile.html">Perfil</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h2 style="text-align:center; color:#d63384; font-size:42px;">⋆. 𐙚 ˚ Mi Perfil ⋆. 𐙚 ˚</h2>
+            <p class="page-subtitle" style="text-align:center; color:#ff69b4;">¡Mira todo tu progreso y logros!</p>
+
+            <!-- Perfil del usuario -->
+            <section class="profile-header">
+                <div class="profile-avatar">
+                    <div class="avatar-circle">☁️</div>
+                </div>
+                <div class="profile-info">
+                    <h3 id="userName">Cargando...</h3>
+                    <p class="user-email" id="userEmail">cargando@email.com</p>
+                    <p class="user-joined" id="userJoined">Miembro desde: ...</p>
+                </div>
+            </section>
+
+            <!-- Temporizador Pomodoro -->
+            <div class="timer-box">
+                <h3 style="color:#d63384; font-size:28px;"> ✮⋆˙ Temporizador de Estudio ✮⋆˙</h3>
+                <div id="timerDisplay">25:00</div>
+                <p id="timerStatus" style="font-size:18px; color:#ff69b4;">¡Listo para enfocarte!</p>
+                <div class="timer-buttons">
+                    <button id="startTimer">▶️</button>
+                    <button id="pauseTimer">⏸️</button>
+                    <button id="resetTimer">🔄</button>
+                </div>
+            </div>
+
+            <!-- Estadísticas -->
+            <section class="achievements-section">
+                <h3 style="color:#d63384; text-align:center; font-size:30px; margin-bottom:25px;">Tus Estadísticas</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="badge-icon">🔥</div>
+                        <h4>Racha Actual</h4>
+                        <p class="stat-number" id="streakDays">0</p>
+                        <p class="stat-description">¡Mantén la llama viva!</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">⏰</div>
+                        <h4>Tiempo Total</h4>
+                        <p class="stat-number" id="totalTime">0 min</p>
+                        <p class="stat-description">de estudio enfocado</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">🎯</div>
+                        <h4>Tareas Completadas</h4>
+                        <p class="stat-number" id="completedTasks">0</p>
+                        <p class="stat-description">¡Eres imparable!</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <h4>Nivel Actual</h4>
+                        <p class="stat-number" id="userLevel">1</p>
+                        <p class="stat-description" id="levelTitle">Principiante</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mensaje motivacional -->
+            <section class="profile-motivation">
+                <div class="motivation-box">
+                    <h3>¡Tú puedes con todo!</h3>
+                    <p id="motivationQuote">
+                        "Cada minuto que estudias, estás construyendo tu futuro soñado. 
+                        ¡Nunca te rindas, eres increíble!"
+                    </p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 WorkStudy - Organiza tu vida, alcanza tus sueños</p>
+        </div>
+    </footer>
+
+    <script src="profile.js"></script>
+</body>
+</html>

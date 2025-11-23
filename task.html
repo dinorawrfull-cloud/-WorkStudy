@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <META charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Tareas - WorkStudy</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@300;400;700&display=swap" rel="stylesheet">
+     <header>
+        <div class="container">
+            <div class="logo">
+                <h1>🌸 WorkStudy</h1>
+            </div>
+            <nav>
+                <a href="index.html">Inicio</a>
+                <a href="task.html">Tareas</a>
+                <a href="tips.html">Tips</a>
+                <a href="profile.html">Perfil</a>
+            </nav>
+        </div>
+    </header>
+    <style>
+        body { font-family: 'Comic Neue', cursive; background: #fdf2f8; color: #333; }
+        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
+        h2 { color: #d63384; text-align: center; }
+        .task-form-box {
+            background: white; padding: 25px; border-radius: 20px; box-shadow: 0 8px 25px rgba(214, 51, 132, 0.15);
+            margin-bottom: 30px;
+        }
+        input, textarea, select, button {
+            font-family: 'Comic Neue', cursive;
+            padding: 12px;
+            border-radius: 12px;
+            border: 2px solid #ffc0cb;
+            margin: 8px 0;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button {
+            background: #ff69b4; color: white; border: none; cursor: pointer; font-weight: bold; font-size: 16px;
+        }
+        button:hover { background: #ff1493; }
+
+        .tasks-list { list-style: none; padding: 0; }
+        .task-item {
+            background: white;
+            margin: 15px 0;
+            padding: 18px;
+            border-radius: 16px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        .task-item.completed {
+            opacity: 0.6;
+            background: #f8f9fa;
+        }
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+            color: #888;
+        }
+
+        .checkbox-custom {
+            width: 28px; height: 28px; border: 3px solid #ff69b4; border-radius: 50%; margin-right: 15px;
+            cursor: pointer; flex-shrink: 0; position: relative;
+        }
+        .checkbox-custom.checked {
+            background: #ff69b4;
+        }
+        .checkbox-custom.checked::after {
+            content: 'check'; color: white; font-size: 18px; font-weight: bold;
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        }
+
+        .task-content { flex-grow: 1; }
+        .task-title { margin: 0; font-size: 1.4em; color: #d63384; }
+        .task-desc { margin: 6px 0; color: #666; font-size: 0.95em; }
+        .task-meta { font-size: 0.85em; color: #999; }
+        .priority-high { border-left: 6px solid #ff4757; }
+        .priority-medium { border-left: 6px solid #ffa502; }
+        .priority-low { border-left: 6px solid #2ed573; }
+
+        .delete-btn {
+            background: #ff4757; color: white; border: none; padding: 8px 12px;
+            border-radius: 10px; cursor: pointer; font-size: 14px;
+        }
+        .delete-btn:hover { background: #ff3742; }
+
+        .empty-message {
+            text-align: center; color: #aaa; font-size: 1.3em; margin: 50px 0; font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Mis Tareas</h2>
+        <p style="text-align:center; color:#d63384;">¡Organiza tu día y sé más productiv@!</p>
+
+        <!-- Formulario -->
+        <div class="task-form-box">
+            <h3>Agregar Nueva Tarea</h3>
+            <form id="taskForm">
+                <input type="text" id="title" placeholder="¿Qué tienes que hacer?" required>
+                <textarea id="description" placeholder="Detalles (opcional)" rows="2"></textarea>
+                
+                <div style="display:flex; gap:15px;">
+                    <input type="date" id="date" required>
+                    <select id="priority">
+                        <option value="low">Prioridad Baja</option>
+                        <option value="medium" selected>Prioridad Media</option>
+                        <option value="high">Prioridad Alta</option>
+                    </select>
+                </div>
+                
+                <button type="submit">+ Agregar Tarea</button>
+            </form>
+        </div>
+
+        <!-- Lista de tareas -->
+        <h3 style="color:#d63384;">Tareas Pendientes</h3>
+        <ul class="tasks-list" id="tasksList">
+            <div class="empty-message">¡No tienes tareas! Añade una arriba</div>
+        </ul>
+    </div>
+
+    <!-- Aquí cargamos el JavaScript separado -->
+    <script src="script.js"></script>
+</body>
+</html>
